@@ -7,13 +7,14 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class ArtistResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @return array<string, mixed>
-     */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id'              => $this->id,
+            'name'            => $this->name,
+            'genre'           => $this->genre,
+            'profile_pic_url' => $this->profile_pic_url,
+            'albums'          => AlbumResource::collection($this->whenLoaded('albums')),
+        ];
     }
 }
