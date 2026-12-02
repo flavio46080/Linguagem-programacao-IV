@@ -8,7 +8,7 @@
       Seu cadastro foi concluído com sucesso. Agora você já pode
       explorar artistas, álbuns e músicas no FIECFY.
     </p>
-    <a href="http://localhost:3000"
+    <a href="{{ config('app.frontend_url') }}"
        style="display:inline-block; background:#1DB954; color:#000; padding:12px 24px; border-radius:24px; text-decoration:none; font-weight:bold;">
       Começar a ouvir
     </a>
